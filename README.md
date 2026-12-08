@@ -1,25 +1,24 @@
 # Instagram Activity Logger
 
-Initial Android project scaffold for a two-APK architecture:
+Two APKs are built:
+- **Logger**: local event history viewer and SQLite-backed ContentProvider.
+- **Module**: libxposed API 102 module scoped to Instagram.
 
-- `logger/`: standalone viewer app.
-- `module/`: modern libxposed API 102 module, scoped to Instagram.
-- `.github/workflows/build.yml`: GitHub Actions debug build.
+## Implemented in this milestone
 
-## Build
+The module hooks Android's central `Instrumentation.callActivityOnResume(Activity)` lifecycle method and sends an append-only `screen_opened` event to the Logger app. The exported provider accepts writes only from the Logger app UID or a UID that owns the Instagram package. The Logger app displays the newest 500 records.
 
-Push to GitHub or run the workflow manually from **Actions → Build Instagram Activity Logger → Run workflow**.
+This baseline records Activity class names as navigation diagnostics. Instagram may use a single Activity for many screens, so these records are not guaranteed to correspond to individual screens.
 
-The workflow builds the Logger and module debug APKs and uploads them as one Actions artifact.
+## Not implemented yet
 
-## Current status — scaffold only
+No event-specific hooks are claimed for Reels watched, feed posts viewed, profile visits, Stories viewed, likes/unlikes, comments, searches, follows/unfollows, saves, or shares. These require inspecting and verifying the exact installed Instagram APK version and identifying real call sites. A player opening is not proof of a completed view.
 
-This first milestone establishes the Android/Gradle structure and registers the libxposed entry point. It does **not** yet collect Instagram activity. No Instagram internal class or method names have been guessed.
+## Install/test
 
-The next milestone is to inspect the exact installed Instagram version and add one verified hook, then implement secure event transfer and persistence. The viewer currently displays the scaffold status only.
+1. Install both debug APKs.
+2. In LSPosed, enable the module and keep Instagram in scope.
+3. Force-stop Instagram, reopen it, navigate normally, then open Logger.
+4. Confirm that `screen_opened` records appear.
 
-## Requirements
-
-- Android 8.0+ (minSdk 26)
-- Java 17
-- Modern Xposed-compatible framework supporting libxposed API 102
+Events are stored locally. No network transmission is implemented.
