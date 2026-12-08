@@ -99,9 +99,9 @@ public final class MainActivity extends Activity {
                 long time = cursor.getLong(cursor.getColumnIndexOrThrow("timestamp"));
                 TextView item = new TextView(this);
                 item.setText(DateFormat.getDateTimeInstance().format(new Date(time))
-                        + "\\n" + type + (category == null ? "" : " · " + category)
-                        + "\\n" + (label == null ? "" : label)
-                        + (source == null ? "" : "\\nSource: " + source));
+                        + "\n" + type + (category == null ? "" : " · " + category)
+                        + "\n" + (label == null ? "" : label)
+                        + (source == null ? "" : "\nSource: " + source));
                 item.setTextSize(14);
                 item.setPadding(0, 14, 0, 14);
                 list.addView(item);
@@ -129,7 +129,7 @@ public final class MainActivity extends Activity {
     }
 
     private void beginExport() {
-        StringBuilder csv = new StringBuilder("id,event_type,category,label,source,timestamp_iso,timestamp_ms\\n");
+        StringBuilder csv = new StringBuilder("id,event_type,category,label,source,timestamp_iso,timestamp_ms\n");
         Cursor cursor = null;
         try {
             cursor = queryEvents();
@@ -143,7 +143,7 @@ public final class MainActivity extends Activity {
                 csv.append(id).append(',').append(quote(type)).append(',').append(quote(category))
                         .append(',').append(quote(label)).append(',').append(quote(source)).append(',')
                         .append(quote(DateFormat.getDateTimeInstance().format(new Date(time))))
-                        .append(',').append(time).append('\\n');
+                        .append(',').append(time).append('\n');
             }
         } catch (Exception error) {
             Toast.makeText(this, "Export preparation failed: " + error.getMessage(), Toast.LENGTH_LONG).show();
