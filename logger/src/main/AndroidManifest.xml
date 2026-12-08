@@ -4,6 +4,11 @@
         android:allowBackup="true"
         android:label="Instagram Activity Logger"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <provider
+            android:name=".EventProvider"
+            android:authorities="com.amiynclt.activitylogger.events"
+            android:exported="true"
+            android:grantUriPermissions="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
